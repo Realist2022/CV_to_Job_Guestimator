@@ -7,7 +7,7 @@ from typing import Final
 # change.
 JOB_REQUIREMENTS_PROMPT_VERSION: Final = "1.4"
 SKILL_MATCHER_PROMPT_VERSION: Final = "1.2"
-OVERALL_EXPERIENCE_PROMPT_VERSION: Final = "1.4"
+OVERALL_EXPERIENCE_PROMPT_VERSION: Final = "1.5"
 
 # Convenience grouping for RunConfig.prompt_versions, matching which prompts
 # MatchingPipeline actually runs (see agents.py). PII redaction (presidio —
@@ -166,7 +166,12 @@ OVERALL_EXPERIENCE_SYSTEM_PROMPT: Final = """Extract and classify the candidate'
 - Set is_relevant true only when the role provides directly transferable experience to the target job's responsibilities.
 - Base is_relevant on the role's full set of listed duties/bullets, not just one representative bullet — a role is relevant if ANY of its responsibilities directly matches a target job responsibility, even if other bullets in the same role do not.
 - Provide a brief, evidence-based match_rationale referencing specific job responsibilities and specific CV experience.
-- Do not use generic statements such as "software experience is relevant".
+- When the years requirement names a general field rather than the exact job (e.g.
+  "3+ years of software engineering experience"), every role in that field counts
+  toward it: set is_relevant true for any software engineering or development role,
+  even if its tools differ from the target job's.
+- Do not use generic statements such as "software experience is relevant"; name the
+  field the requirement asks for and the CV duties that fall within it.
 - Do not assume skills or responsibilities not present in the text.
 
 4. Output rules:

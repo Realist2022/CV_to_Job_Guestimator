@@ -55,6 +55,55 @@ def _contains_skill_name(text: str, skill_name: str) -> bool:
     )
 
 
+# Capitalised words that start a requirement sentence without naming a tool.
+_NOT_A_TOOL = {
+    "a", "an", "the", "and", "or", "with", "strong", "solid", "good", "excellent",
+    "experience", "familiarity", "knowledge", "understanding", "proficiency",
+    "proficient", "expert", "deep", "hands-on", "practical", "proven", "demonstrated",
+    "design", "build", "building", "develop", "deploy", "serve", "own", "lead", "work",
+    "use", "using", "write", "create", "maintain", "implement", "redact",
+    # Too broad to stand for a tool: nearly every tech CV contains them.
+    "ai", "ml", "llm", "llms", "api", "apis", "it", "ui", "ux", "saas", "nz",
+}
+_TERM_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9.+#/&-]*[A-Za-z0-9+#]|[A-Z]")
+
+
+def _named_terms(skill_name: str) -> list[str]:
+    """Product and tool names in a requirement: words with a capital letter
+    (vLLM, FastAPI, Ollama, Qdrant, GCP), minus sentence-starting verbs and
+    filler. Lower-case words are left out, because they describe the work
+    ("serve models in production") rather than name something a CV lists."""
+    terms = []
+    for word in _TERM_PATTERN.findall(skill_name):
+        if not any(ch.isupper() for ch in word):
+            continue
+        if word.casefold() in _NOT_A_TOOL or len(word) < 2:
+            continue
+        terms.append(word)
+    return terms
+
+
+def _cv_names_required_tools(cv_text: str, skill_name: str) -> bool:
+    """Whether the CV names the tools a long requirement asks for.
+
+    The fine-tuned model sometimes extracts a whole bullet as one requirement
+    ("serve models in production with vLLM or Ollama, behind FastAPI
+    services") and then won't match it unless the CV echoes the sentence, even
+    when the CV lists vLLM, Ollama and FastAPI by name (seen 2026-12-01).
+    This only ever turns a miss into a match, never the reverse.
+
+    A requirement with "or" in it offers a choice, so one named tool is
+    enough. Otherwise every named tool must appear in the CV.
+    """
+    terms = _named_terms(skill_name)
+    if not terms:
+        return False
+    found = [_contains_skill_name(cv_text, term) for term in terms]
+    if re.search(r"(?<!\w)or(?!\w)", skill_name, re.IGNORECASE):
+        return any(found)
+    return all(found)
+
+
 def _normalize_title(value: str) -> set[str]:
     words = re.findall(r"[a-z0-9]+", value.casefold())
     return {word for word in words if word not in {"and", "full", "stack", "developer"}}
@@ -196,6 +245,7 @@ class SkillMatcherAgent:
             requirement_id
             for requirement_id, requirement in enumerate(job_requirements)
             if _contains_skill_name(cv.text, requirement.skill_name)
+            or _cv_names_required_tools(cv.text, requirement.skill_name)
         )
         matched_skills, missing_skills = [], []
         for requirement_id, requirement in enumerate(job_requirements):
