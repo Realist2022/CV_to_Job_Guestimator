@@ -356,6 +356,10 @@ class VllmServer:
 def smoke_test() -> None:
     """Post-deploy check: `uv run modal run modal_app/inference.py`.
 
+    This starts a temporary copy of the app, where Modal turns GPU memory
+    snapshots off, so its latency is NOT the deployed cold start. To time the
+    deployed app, run `uv run python scripts/time_modal.py`.
+
     Confirms the endpoint answers, that the LoRA id resolves (a typo'd
     --lora-modules name 404s here rather than silently serving the base model),
     and prints the cold-start cost so it can be compared against the
