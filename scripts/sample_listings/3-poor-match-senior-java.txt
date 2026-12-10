@@ -1,0 +1,24 @@
+Senior Java Engineer, Payments Platform
+Harbourline Bank (fictional company), Auckland CBD
+
+The role
+Join our core payments squad building high-throughput, low-latency services that move billions of dollars a year.
+
+You will
+- Design and build microservices in Java 17 and Spring Boot
+- Own event-driven integrations on Apache Kafka
+- Tune Oracle and PostgreSQL databases for high transaction volumes
+- Lead design reviews and mentor junior engineers
+- Work within PCI-DSS compliance requirements
+
+You have
+- 8+ years of professional Java development
+- Deep Spring Boot and Spring Security experience
+- Apache Kafka in production
+- Oracle PL/SQL
+- Experience with payment schemes (ISO 20022, SWIFT)
+- Kubernetes on Azure (AKS)
+- Terraform
+- Experience leading a team of 4 or more engineers
+
+Location: Auckland, 4 days a week in the office.

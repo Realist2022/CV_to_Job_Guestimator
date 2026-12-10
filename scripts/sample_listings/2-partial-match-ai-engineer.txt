@@ -1,0 +1,27 @@
+AI Engineer, LLM Applications
+Tui Analytics (fictional company), Wellington or Remote NZ
+
+About us
+Tui Analytics helps councils and NGOs search and summarise large document collections. We're hiring an AI Engineer to take our LLM features from prototype to production.
+
+Responsibilities
+- Design and build retrieval-augmented generation (RAG) pipelines over large document sets
+- Build agent workflows with LangChain, LangGraph or CrewAI
+- Fine-tune small open-weight language models with LoRA / QLoRA and evaluate them against baselines
+- Serve models in production with vLLM or Ollama, behind FastAPI services
+- Build evaluation harnesses: accuracy, latency and cost tracking for every model change
+- Redact personal information from documents before they reach a model
+- Deploy on GCP (Cloud Run) with Docker and CI/CD
+
+Requirements
+- 3+ years of software engineering experience, including at least 1 year working with LLMs
+- Strong Python
+- Experience with vector databases (Qdrant, Pinecone or similar)
+- Prompt and context engineering
+- Docker and Kubernetes
+- Familiarity with PyTorch and Hugging Face Transformers
+- Experience with MLOps tooling (MLflow, Weights & Biases)
+
+Nice to have
+- Experience with Microsoft Presidio or other PII tooling
+- A portfolio of shipped AI projects

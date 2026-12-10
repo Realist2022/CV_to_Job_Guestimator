@@ -1,0 +1,24 @@
+Junior Full Stack Developer (Node.js / React)
+Kauri Ridge Logistics (fictional company), Auckland, Hybrid
+
+About the role
+We're a small product team building internal tools for a freight business. You'll build REST APIs and dashboards that turn operational data into something people can act on.
+
+What you'll do
+- Build and maintain REST API endpoints in Node.js and Express.js
+- Build front-end features in React and Next.js with TypeScript
+- Write data pipelines that pull metrics from third-party REST APIs and load them into Google Cloud Storage and BigQuery
+- Containerise services with Docker and ship them through CI/CD pipelines (GitHub Actions)
+- Work in an Agile team using Jira
+
+What we're looking for
+- 1+ years of commercial software development experience
+- JavaScript and TypeScript
+- Node.js and Express.js
+- React or Next.js
+- Python (nice to have, for scripting)
+- Git and GitHub
+- Experience with MongoDB or MySQL
+- Good communication and problem-solving skills
+
+Salary: $70,000 to $85,000
