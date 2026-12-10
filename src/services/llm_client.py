@@ -6,6 +6,38 @@ from openai import APIError, OpenAI
 from pydantic import BaseModel
 
 
+def _drop_empty_tool_calls(openai_client: OpenAI) -> None:
+    """Strip `tool_calls: []` from messages before each request.
+
+    When Instructor retries after a validation error, it echoes the model's
+    previous reply back as an assistant message, copying `tool_calls` from
+    it. vLLM returns `tool_calls: []` on a plain reply, and the Llama 3 chat
+    template rejects any assistant message whose `tool_calls` is not exactly
+    one call ("This model only supports single tool-calls at once!"). So
+    every retry against the fine-tuned model failed with a 400 and the
+    request went to the Gemini fallback, even when one more try would have
+    fixed it. Seen 2026-12-11 on the senior Java sample listing.
+
+    Must run before instructor.from_openai, which keeps a reference to the
+    `create` it finds.
+    """
+    completions = openai_client.chat.completions
+    original_create = completions.create
+
+    def create(*args: Any, **kwargs: Any) -> Any:
+        messages = kwargs.get("messages")
+        if messages:
+            kwargs["messages"] = [
+                {k: v for k, v in m.items() if not (k == "tool_calls" and not v)}
+                if isinstance(m, dict)
+                else m
+                for m in messages
+            ]
+        return original_create(*args, **kwargs)
+
+    completions.create = create  # type: ignore[method-assign]
+
+
 @runtime_checkable
 class CompletionClient(Protocol):
     """Structural type for anything agents/pipelines can call for a completion.
@@ -73,10 +105,9 @@ class InstructorClient:
             openai_kwargs["timeout"] = request_timeout_seconds
         if http_max_retries is not None:
             openai_kwargs["max_retries"] = http_max_retries
-        self.client = instructor.from_openai(
-            OpenAI(base_url=base_url, api_key=api_key, **openai_kwargs),
-            mode=instructor.Mode.JSON,
-        )
+        openai_client = OpenAI(base_url=base_url, api_key=api_key, **openai_kwargs)
+        _drop_empty_tool_calls(openai_client)
+        self.client = instructor.from_openai(openai_client, mode=instructor.Mode.JSON)
 
     def complete(
         self,
