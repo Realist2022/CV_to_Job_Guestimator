@@ -1,0 +1,19 @@
+Mobile App Developer (React Native)
+Pōhutukawa Events (fictional company), Auckland
+
+We run community events across Auckland and need a developer to build our guest app.
+
+What you'll build
+- A React Native (Expo) app where guests join an event by scanning a QR code, with no account needed
+- Real-time photo sharing between guests using Firebase (Firestore, Auth, Storage)
+- A host dashboard in Next.js
+
+Skills we need
+- React Native and Expo
+- JavaScript / TypeScript
+- Firebase Authentication and Firestore
+- Real-time listeners and offline-friendly state
+- Git and GitHub
+- REST APIs
+
+This is a contract role. Show us something you've built.
